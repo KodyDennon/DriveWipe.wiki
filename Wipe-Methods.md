@@ -4,7 +4,7 @@ DriveWipe supports 17 wipe methods across three categories: software overwrite, 
 
 ## Software Overwrite Methods (Fully Implemented)
 
-These write patterns directly to every sector of the drive.
+These write patterns directly to every sector of the drive. Supported on all platforms (Linux, macOS, Windows).
 
 ### Zero Fill (`zero`)
 - **Passes**: 1
@@ -58,9 +58,9 @@ These write patterns directly to every sector of the drive.
 - **Verification**: No
 - **Use case**: Royal Canadian Mounted Police standard
 
-## Firmware Erase Methods (Stubs — Not Yet Implemented)
+## Firmware Erase Methods (Beta — Linux Live Only)
 
-These use drive firmware commands for hardware-level erasure. Currently return `PlatformNotSupported`.
+These use drive firmware commands for hardware-level erasure. Currently only available in the **[Live Environment](Live-Environment)**.
 
 | Method | ID | Description |
 |---|---|---|
@@ -79,9 +79,9 @@ These use drive firmware commands for hardware-level erasure. Currently return `
 |---|---|---|
 | HDD (non-classified) | `zero` or `random` | Single pass is sufficient for modern HDDs |
 | HDD (classified) | `dod-short` or `hmg-enhanced` | Multi-pass with verification for compliance |
-| SSD (SATA) | `ata-erase` (when implemented) | Software overwrite unreliable due to wear leveling |
-| SSD (NVMe) | `nvme-format-crypto` (when implemented) | Near-instant cryptographic erase |
-| SED | `tcg-opal` (when implemented) | Destroys encryption key, instant |
+| SSD (SATA) | `ata-erase` | Software overwrite unreliable due to wear leveling |
+| SSD (NVMe) | `nvme-format-crypto` | Near-instant cryptographic erase |
+| SED | `tcg-opal` | Destroys encryption key, instant |
 
 > **Warning:** Software overwrite methods on SSDs may not erase all data due to wear leveling, over-provisioning, and remapped sectors. Firmware erase is strongly recommended for SSDs.
 

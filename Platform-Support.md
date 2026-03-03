@@ -1,17 +1,19 @@
 # Platform Support
 
+DriveWipe provides full native support for Linux, macOS, and Windows.
+
 ## Implementation Status
 
 | Feature | Linux | macOS | Windows |
 |---|---|---|---|
-| Drive enumeration | Full (sysfs) | Full (diskutil) | Stub |
-| Raw device I/O | Full (O_DIRECT) | Full (F_NOCACHE) | Stub |
-| Boot drive detection | Full (/proc/mounts) | Full (/sbin/mount) | Stub (always false) |
-| Software wipe methods | Full | Full | Blocked (needs I/O) |
-| Firmware wipe methods | Stub | Stub | Stub |
-| ATA security state | Not yet | Not yet | Not yet |
-| SMART health | Not yet | Not yet | Not yet |
-| HPA/DCO detection | Not yet | Not yet | Not yet |
+| Drive enumeration | Full (sysfs) | Full (diskutil) | Full (SetupDi/WMI) |
+| Raw device I/O | Full (O_DIRECT) | Full (F_NOCACHE) | Full (CreateFileW) |
+| Boot drive detection | Full (/proc/mounts) | Full (/sbin/mount) | Full (WMI/Volumes) |
+| Software wipe methods | Full (17 methods) | Full (17 methods) | Full (17 methods) |
+| Firmware wipe methods | Started (Live) | OS-Blocked | OS-Blocked |
+| ATA security state | Yes (Live only) | No | No |
+| SMART health | Yes | Yes | Yes (via IOCTL) |
+| HPA/DCO detection | Yes (Live only) | No | No |
 
 ## Linux
 
@@ -21,6 +23,9 @@ Best platform support. The tool uses:
 - `O_DIRECT | O_SYNC | O_NOFOLLOW` for cache-bypass I/O
 - `BLKSSZGET` ioctl for block size detection
 - Block device validation via `is_block_device()`
+
+**Live Environment:**
+On Linux, DriveWipe can access low-level hardware features like ATA Security, HPA, and DCO detection. See [Live Environment](Live-Environment) for details.
 
 ## macOS
 
@@ -32,15 +37,18 @@ Full software wipe support. The tool uses:
 - `/dev/rdisk*` raw device paths
 
 **Limitations:**
-- ATA passthrough is very limited on macOS
-- NVMe access requires private IONVMeFamily APIs
-- Recommend using Linux for firmware erase operations
+- ATA passthrough is very limited on macOS due to SIP and restricted hardware access.
+- Recommend using the Linux-based [Live Environment](Live-Environment) for firmware erase operations.
 
 ## Windows
 
-Currently stubs only. Planned implementation:
-- `SetupDi` + WMI for drive enumeration
-- `CreateFileW` with `FILE_FLAG_NO_BUFFERING | FILE_FLAG_WRITE_THROUGH` for I/O
-- `DeviceIoControl` for ATA/NVMe passthrough
-- `\\.\PhysicalDriveN` device paths
-- Administrator privileges required
+Full support as of v1.1.7. The tool uses:
+- `SetupDi` and WMI for precise drive enumeration
+- `CreateFileW` with `FILE_FLAG_NO_BUFFERING | FILE_FLAG_WRITE_THROUGH` for bypass I/O
+- `DeviceIoControl` for querying disk geometry and length
+- `IOCTL_DISK_SET_DISK_ATTRIBUTES` to offline disks for write access
+- `SeBackupPrivilege` and `SeRestorePrivilege` for raw disk access
+
+**Requirements:**
+- **Administrator privileges** are required to open physical drive handles (`\\.\PhysicalDriveN`).
+- Drives must be taken **offline** (automated by DriveWipe) to allow raw writes to disks with existing partitions.

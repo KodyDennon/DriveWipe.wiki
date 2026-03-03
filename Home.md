@@ -6,6 +6,7 @@ Welcome to the DriveWipe wiki — the comprehensive reference for the cross-plat
 
 - **[Getting Started](Getting-Started)** — Installation, build instructions, and first wipe
 - **[Wipe Methods](Wipe-Methods)** — Detailed guide to all 17 wipe methods
+- **[Live Environment](Live-Environment)** — PXE/ISO boot and hardware-level tools
 - **[CLI Reference](CLI-Reference)** — Full command-line usage guide
 - **[TUI Guide](TUI-Guide)** — Terminal UI navigation and features
 - **[Configuration](Configuration)** — config.toml reference and custom methods
@@ -18,7 +19,7 @@ Welcome to the DriveWipe wiki — the comprehensive reference for the cross-plat
 
 ## Project Status
 
-DriveWipe is in active development. The core engine, CLI, and TUI are functional on Linux and macOS with all 9 software wipe methods. See [Platform Support](Platform-Support) for current implementation status.
+DriveWipe is in stable release (**v1.1.7**). The core engine, CLI, and TUI are fully functional on Linux, macOS, and Windows. The [Live Environment](Live-Environment) provides advanced hardware-level tools for secure erasure.
 
 ## Reporting Issues
 

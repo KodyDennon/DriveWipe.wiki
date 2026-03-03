@@ -16,8 +16,9 @@ cargo build --release
 The release binaries will be at:
 - `target/release/drivewipe` (CLI)
 - `target/release/drivewipe-tui` (TUI)
+- `target/release/drivewipe-gui` (GUI)
 
-## Installing
+## Installing (Optional)
 
 ```bash
 cargo install --path crates/drivewipe-cli
@@ -29,7 +30,11 @@ cargo install --path crates/drivewipe-tui
 ### 1. List available drives
 
 ```bash
+# Linux / macOS
 sudo drivewipe list
+
+# Windows (Run as Administrator)
+drivewipe list
 ```
 
 This shows all detected drives with model, serial, capacity, and type.
@@ -65,8 +70,6 @@ A JSON report is auto-generated. For a PDF certificate:
 drivewipe report --input ~/.local/share/drivewipe/sessions/<uuid>.report.json --format pdf --output certificate.pdf
 ```
 
-## Next Steps
+## Live Environment
 
-- Read the [Wipe Methods](Wipe-Methods) guide to choose the right method
-- Check [Safety](Safety) to understand the confirmation flow
-- Try the [TUI](TUI-Guide) for an interactive experience
+For enterprise decommissioning, we recommend using the **[Live Environment](Live-Environment)**. Download the ISO from the official releases and boot via USB or PXE to access hardware-level erasure features.

@@ -9,6 +9,7 @@ DriveWipe/
 │   ├── drivewipe-cli/      # CLI binary (drivewipe)
 │   ├── drivewipe-tui/      # TUI binary (drivewipe-tui)
 │   ├── drivewipe-gui/      # GUI binary (Phase 2 stub)
+│   ├── drivewipe-live/     # Linux-specific hardware features
 │   └── xtask/              # Build automation
 ```
 
@@ -30,7 +31,10 @@ Produces fill data for a single pass.
 Direct disk I/O with cache bypass.
 - `write_at(offset, buf)`, `read_at(offset, buf)`
 - `capacity()`, `block_size()`, `sync()`
-- Platform implementations: Linux (`O_DIRECT`), macOS (`F_NOCACHE`), Windows (stub)
+- Platform implementations: 
+  - **Linux**: `O_DIRECT | O_SYNC`
+  - **macOS**: `F_NOCACHE` (fcntl)
+  - **Windows**: `CreateFileW` with `FILE_FLAG_NO_BUFFERING`
 
 ### `DriveEnumerator`
 Drive detection and inspection.
