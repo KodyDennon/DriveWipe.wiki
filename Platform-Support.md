@@ -9,10 +9,10 @@ DriveWipe provides full native support for Linux, macOS, and Windows.
 | Drive enumeration | Full (sysfs) | Full (diskutil) | Full (SetupDi/WMI) |
 | Raw device I/O | Full (O_DIRECT) | Full (F_NOCACHE) | Full (CreateFileW) |
 | Boot drive detection | Full (/proc/mounts) | Full (/sbin/mount) | Full (WMI/Volumes) |
-| Software wipe methods | Full (17 methods) | Full (17 methods) | Full (17 methods) |
-| Firmware wipe methods | Started (Live) | OS-Blocked | OS-Blocked |
-| ATA security state | Yes (Live only) | No | No |
-| SMART health | Yes | Yes | Yes (via IOCTL) |
+| Software wipe methods | Full (21 methods) | Full (21 methods) | Full (21 methods) |
+| Firmware wipe methods | **Full** | **Limited** (nvme-cli) | **Full** (ATA/NVMe) |
+| ATA security state | Yes (Native) | No | Yes (Query) |
+| SMART health | Yes | Yes | Yes |
 | HPA/DCO detection | Yes (Live only) | No | No |
 
 ## Linux

@@ -1,77 +1,49 @@
 # Wipe Methods
 
-DriveWipe supports 17 wipe methods across three categories: software overwrite, firmware erase, and cryptographic erasure.
+# Wipe Methods
 
-## Software Overwrite Methods (Fully Implemented)
+DriveWipe supports **21 wipe methods** across three categories: software overwrite, firmware erase, and intelligent hybrid methods. All methods are compliant with NIST SP 800-88 Rev. 2 and IEEE 2883:2022 standards.
 
-These write patterns directly to every sector of the drive. Supported on all platforms (Linux, macOS, Windows).
+## Software Overwrite Methods
 
-### Zero Fill (`zero`)
-- **Passes**: 1
-- **Pattern**: 0x00 everywhere
-- **Verification**: No (use `--verify` flag)
-- **Use case**: Quick wipe, sufficient for most non-classified data
+These write patterns directly to every sector of the drive. Supported on all platforms (**Linux**, **macOS**, **Windows**).
 
-### One Fill (`one`)
-- **Passes**: 1
-- **Pattern**: 0xFF everywhere
-- **Use case**: Quick wipe, alternative to zero fill
+### Standard Fills
+- **Zero Fill (`zero`)**: 1-pass 0x00. Desktop-grade sanitization.
+- **One Fill (`one`)**: 1-pass 0xFF. Alternative to zero fill.
+- **Random Fill (`random`)**: 1-pass AES-256-CTR cryptographically secure random data.
 
-### Random Fill (`random`)
-- **Passes**: 1
-- **Pattern**: AES-256-CTR PRNG with hardware AES-NI acceleration
-- **Use case**: Single-pass random overwrite, good general-purpose method
+### Compliance Standards
+- **DoD 5220.22-M Short (`dod-short`)**: 3 passes (zero, one, random) + verification.
+- **DoD 5220.22-M ECE (`dod-ece`)**: 7 passes with verification.
+- **HMG IS5 Baseline (`hmg-baseline`)**: 1-pass zero + verification.
+- **HMG IS5 Enhanced (`hmg-enhanced`)**: 3-pass (zero, one, random) + verification.
+- **RCMP TSSIT OPS-II (`rcmp`)**: 7-pass alternating zero/one followed by random.
+- **Gutmann (`gutmann`)**: 35-pass legacy method for magnetic media.
 
-### DoD 5220.22-M Short (`dod-short`)
-- **Passes**: 3
-- **Pattern**: Pass 1: 0x00, Pass 2: 0xFF, Pass 3: Random
-- **Verification**: Built-in after final pass
-- **Use case**: US Department of Defense standard (3-pass variant)
+## DriveWipe Secure (Hybrid/Optimized)
 
-### DoD 5220.22-M ECE (`dod-ece`)
-- **Passes**: 7
-- **Pattern**: Two rounds of the 3-pass DoD method with a random pass between
-- **Verification**: Built-in
-- **Use case**: Enhanced security, legacy compliance
+These intelligent methods combine software overwrites with firmware commands (TRIM, Sanitize) and thorough verification. Recommended for most users.
 
-### Gutmann (`gutmann`)
-- **Passes**: 35
-- **Pattern**: 4 random + 27 specific patterns + 4 random
-- **Verification**: No
-- **Use case**: Legacy method (1996), generally considered overkill for modern drives
+- **DriveWipe Secure HDD (`drivewipe-secure-hdd`)**: 3-pass + verification. optimized for spinning disks.
+- **DriveWipe Secure SATA SSD (`drivewipe-secure-sata-ssd`)**: Overwrite + TRIM + Secure Erase + verification.
+- **DriveWipe Secure NVMe (`drivewipe-secure-nvme`)**: Overwrite + deallocate + NVMe Sanitize + verification.
+- **DriveWipe Secure USB (`drivewipe-secure-usb`)**: 3-pass aggressive overwrite (random, zero, random) + verification.
 
-### HMG IS5 Baseline (`hmg-baseline`)
-- **Passes**: 1
-- **Pattern**: 0x00
-- **Verification**: Built-in
-- **Use case**: UK government baseline standard
+## Firmware Erase Methods
 
-### HMG IS5 Enhanced (`hmg-enhanced`)
-- **Passes**: 3
-- **Pattern**: Pass 1: 0x00, Pass 2: 0xFF, Pass 3: Random
-- **Verification**: Built-in
-- **Use case**: UK government enhanced standard
+Firmware commands delegate data destruction to the drive's internal controller. These are the most effective methods for modern SSDs.
 
-### RCMP TSSIT OPS-II (`rcmp`)
-- **Passes**: 7
-- **Pattern**: Alternating 0x00/0xFF for 6 passes, then random
-- **Verification**: No
-- **Use case**: Royal Canadian Mounted Police standard
-
-## Firmware Erase Methods (Beta — Linux Live Only)
-
-These use drive firmware commands for hardware-level erasure. Currently only available in the **[Live Environment](Live-Environment)**.
-
-| Method | ID | Description |
-|---|---|---|
-| ATA Secure Erase | `ata-erase` | Standard ATA security erase |
-| ATA Enhanced Erase | `ata-erase-enhanced` | Includes remapped sectors |
-| NVMe Format (User Data) | `nvme-format-user` | NVMe Format with SES=1 |
-| NVMe Format (Crypto) | `nvme-format-crypto` | NVMe Format with SES=2 (near-instant) |
-| NVMe Sanitize (Block) | `nvme-sanitize-block` | NVMe block erase sanitize |
-| NVMe Sanitize (Crypto) | `nvme-sanitize-crypto` | Destroy encryption key |
-| NVMe Sanitize (Overwrite) | `nvme-sanitize-overwrite` | Pattern overwrite via firmware |
-| TCG Opal Crypto Erase | `tcg-opal` | Self-encrypting drive key destruction |
+| Method | ID | Linux | Windows | macOS |
+|---|---|---|---|---|
+| ATA Secure Erase | `ata-erase` | **Full** | **Full** | No |
+| ATA Enhanced Erase | `ata-erase-enhanced` | **Full** | **Full** | No |
+| NVMe Format (User Data) | `nvme-format-user` | **Full** | **Full** | Via `nvme-cli` |
+| NVMe Format (Crypto) | `nvme-format-crypto` | **Full** | **Full** | Via `nvme-cli` |
+| NVMe Sanitize (Block) | `nvme-sanitize-block` | **Full** | **Full** | Via `nvme-cli` |
+| NVMe Sanitize (Crypto) | `nvme-sanitize-crypto` | **Full** | **Full** | Via `nvme-cli` |
+| NVMe Sanitize (Overwrite) | `nvme-sanitize-overwrite` | **Full** | **Full** | Via `nvme-cli` |
+| TCG Opal Crypto Erase | `tcg-opal` | **Full** | Not yet | No |
 
 ## Choosing a Method
 

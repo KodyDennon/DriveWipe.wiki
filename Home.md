@@ -5,7 +5,7 @@ Welcome to the DriveWipe wiki — the comprehensive reference for the cross-plat
 ## Quick Links
 
 - **[Getting Started](Getting-Started)** — Installation, build instructions, and first wipe
-- **[Wipe Methods](Wipe-Methods)** — Detailed guide to all 17 wipe methods
+- **[Wipe Methods](Wipe-Methods)** — Detailed guide to all 21 wipe methods
 - **[Live Environment](Live-Environment)** — PXE/ISO boot and hardware-level tools
 - **[CLI Reference](CLI-Reference)** — Full command-line usage guide
 - **[TUI Guide](TUI-Guide)** — Terminal UI navigation and features
