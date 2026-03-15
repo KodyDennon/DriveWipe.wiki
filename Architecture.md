@@ -8,7 +8,7 @@ DriveWipe/
 │   ├── drivewipe-core/     # Library — all business logic
 │   ├── drivewipe-cli/      # CLI binary (drivewipe)
 │   ├── drivewipe-tui/      # TUI binary (drivewipe-tui)
-│   ├── drivewipe-gui/      # GUI binary (Phase 2 stub)
+│   ├── drivewipe-gui/      # GUI binary (iced framework)
 │   ├── drivewipe-live/     # Linux-specific hardware features
 │   └── xtask/              # Build automation
 ```

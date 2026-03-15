@@ -9,17 +9,14 @@ Welcome to the DriveWipe wiki — the comprehensive reference for the cross-plat
 - **[Live Environment](Live-Environment)** — PXE/ISO boot and hardware-level tools
 - **[CLI Reference](CLI-Reference)** — Full command-line usage guide
 - **[TUI Guide](TUI-Guide)** — Terminal UI navigation and features
-- **[Configuration](Configuration)** — config.toml reference and custom methods
 - **[Safety & Confirmation](Safety)** — How safety checks and confirmation work
-- **[Resume & Recovery](Resume)** — Resuming interrupted wipe sessions
-- **[Reports & Audit](Reports)** — JSON/PDF report generation and audit logging
 - **[Platform Support](Platform-Support)** — Linux, macOS, and Windows details
 - **[Architecture](Architecture)** — Crate structure and core traits
 - **[FAQ](FAQ)** — Frequently asked questions
 
 ## Project Status
 
-DriveWipe is in stable release (**v1.1.7**). The core engine, CLI, and TUI are fully functional on Linux, macOS, and Windows. The [Live Environment](Live-Environment) provides advanced hardware-level tools for secure erasure.
+DriveWipe is in stable release (**v1.3.0**). The core engine, CLI, TUI, and GUI are fully functional on Linux, macOS, and Windows. The [Live Environment](Live-Environment) provides advanced hardware-level tools for secure erasure.
 
 ## Reporting Issues
 

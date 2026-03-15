@@ -42,7 +42,7 @@ Full software wipe support. The tool uses:
 
 ## Windows
 
-Full support as of v1.1.7. The tool uses:
+Full support as of v1.3.0. The tool uses:
 - `SetupDi` and WMI for precise drive enumeration
 - `CreateFileW` with `FILE_FLAG_NO_BUFFERING | FILE_FLAG_WRITE_THROUGH` for bypass I/O
 - `DeviceIoControl` for querying disk geometry and length
