@@ -25,10 +25,10 @@ These write patterns directly to every sector of the drive. Supported on all pla
 
 These intelligent methods combine software overwrites with firmware commands (TRIM, Sanitize) and thorough verification. Recommended for most users.
 
-- **DriveWipe Secure HDD (`drivewipe-secure-hdd`)**: 3-pass + verification. optimized for spinning disks.
-- **DriveWipe Secure SATA SSD (`drivewipe-secure-sata-ssd`)**: Overwrite + TRIM + Secure Erase + verification.
-- **DriveWipe Secure NVMe (`drivewipe-secure-nvme`)**: Overwrite + deallocate + NVMe Sanitize + verification.
-- **DriveWipe Secure USB (`drivewipe-secure-usb`)**: 3-pass aggressive overwrite (random, zero, random) + verification.
+- **DriveWipe Secure HDD (`drivewipe-secure-hdd`)**: 4-pass (zero, random, random, zero) + verification. Optimized for spinning disks with full surface coverage.
+- **DriveWipe Secure SATA SSD (`drivewipe-secure-sata-ssd`)**: 4-pass (random, zero, random, zero) + verification. Addresses SSD wear-leveling and spare area.
+- **DriveWipe Secure NVMe (`drivewipe-secure-nvme`)**: 4-pass (random, zero, random, zero) + verification. Addresses NVMe spare area and controller-level remapping.
+- **DriveWipe Secure USB (`drivewipe-secure-usb`)**: 4-pass (random, zero, random, zero) + verification. USB controllers block firmware commands, so this uses aggressive multi-pass overwrite.
 
 ## Firmware Erase Methods
 

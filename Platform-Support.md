@@ -20,7 +20,7 @@ DriveWipe provides full native support for Linux, macOS, and Windows.
 Best platform support. The tool uses:
 - `/sys/block/` (sysfs) for drive enumeration
 - `/proc/mounts` for boot drive detection
-- `O_DIRECT | O_SYNC | O_NOFOLLOW` for cache-bypass I/O
+- `O_DIRECT | O_NOFOLLOW` for cache-bypass I/O with symlink attack prevention
 - `BLKSSZGET` ioctl for block size detection
 - Block device validation via `is_block_device()`
 
@@ -32,7 +32,7 @@ On Linux, DriveWipe can access low-level hardware features like ATA Security, HP
 Full software wipe support. The tool uses:
 - `diskutil list -plist` and `diskutil info -plist` for drive enumeration
 - `/sbin/mount` for boot drive detection
-- `F_NOCACHE` (fcntl) for cache-bypass I/O
+- `F_NOCACHE` (fcntl) + `O_NOFOLLOW` for cache-bypass I/O with symlink protection
 - `DKIOCGETBLOCKSIZE` ioctl for block size detection
 - `/dev/rdisk*` raw device paths
 
@@ -46,9 +46,11 @@ Full support as of v1.3.0. The tool uses:
 - `SetupDi` and WMI for precise drive enumeration
 - `CreateFileW` with `FILE_FLAG_NO_BUFFERING | FILE_FLAG_WRITE_THROUGH` for bypass I/O
 - `DeviceIoControl` for querying disk geometry and length
-- `IOCTL_DISK_SET_DISK_ATTRIBUTES` to offline disks for write access
+- `IOCTL_DISK_SET_DISK_ATTRIBUTES` to offline disks for write access (automatically brought back online on completion)
+- `OVERLAPPED` struct for atomic positioned I/O (no seek+write race conditions)
+- `SetThreadExecutionState` for sleep prevention during long operations
 - `SeBackupPrivilege` and `SeRestorePrivilege` for raw disk access
 
 **Requirements:**
 - **Administrator privileges** are required to open physical drive handles (`\\.\PhysicalDriveN`).
-- Drives must be taken **offline** (automated by DriveWipe) to allow raw writes to disks with existing partitions.
+- Drives are taken **offline** automatically for write operations and **brought back online** when the device handle is closed.
